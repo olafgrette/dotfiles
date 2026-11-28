@@ -98,8 +98,6 @@ def starship_target():
     system = platform.system()
     if system == "Linux":
         return f"{arch}-unknown-linux-musl" + ("eabihf" if arch == "arm" else "")
-    if system == "Darwin":
-        return f"{arch}-apple-darwin"
     if system == "FreeBSD":
         return f"{arch}-unknown-freebsd"
     raise ValueError(f"unsupported Starship platform: {system}/{arch}")

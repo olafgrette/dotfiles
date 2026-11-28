@@ -117,8 +117,8 @@ class ArtifactsTest(unittest.TestCase):
         for system, machine, expected in (
             ("Linux", "x86_64", "x86_64-unknown-linux-musl"),
             ("Linux", "armv7l", "arm-unknown-linux-musleabihf"),
-            ("Darwin", "arm64", "aarch64-apple-darwin"),
-            ("Darwin", "x86_64", "x86_64-apple-darwin"),
+            ("Linux", "aarch64", "aarch64-unknown-linux-musl"),
+            ("FreeBSD", "x86_64", "x86_64-unknown-freebsd"),
         ):
             with self.subTest(system=system, machine=machine), \
                     patch.object(artifacts.platform, "system", return_value=system), \

@@ -48,12 +48,11 @@ dotfile manager.
 
 ## Target machines
 
-- Local macOS (primary)
 - Local Linux desktop
 - Remote headless Linux machines (SSH only)
 
-Unknown hosts must degrade to safe work/remote defaults. GUI-only setup is guarded
-by `DISPLAY`, `WAYLAND_DISPLAY`, or macOS detection.
+Unknown hosts must degrade to safe work/remote defaults. GUI-only setup requires
+`DISPLAY` or `WAYLAND_DISPLAY`.
 
 ## Arch system layer
 
@@ -252,7 +251,8 @@ via `set -U`. Anything worth persisting lives in explicit config files.
 **Third-party assets are mirrored, not tracked**: `dots-sh/artifacts.json` pins
 installer downloads by SHA-256. `dots-sh/artifacts.py` fetches them from
 `dots.oag.sh/assets/`, verifies before atomic replacement, and stages the ignored
-`dots-sh/public/` deployment. Preserve old manifest entries and immutable paths.
+`dots-sh/public/` deployment. Preserve old entries and immutable paths for
+supported targets. Retiring a target removes its URLs on the next deployment.
 Deploy and verify new assets before publishing client changes. The endpoint is
 static-only; `init.sh` changes require deployment too. See `dots-sh/README.md`.
 Background installation never fetches assets. Git and package repositories remain

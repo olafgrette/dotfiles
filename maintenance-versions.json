@@ -47,7 +47,7 @@
         ]
       },
       "status": "reviewed",
-      "notes": "Reviewed 1.3.1 to 1.4.0. Installed 1.3.1 remains behind; recommend upgrading for terminal-output, paste and macOS link-handling security fixes. Existing ssh-env and ssh-terminfo settings now use ghostty +ssh and preserve SSH SetEnv. No required tracked configuration change identified. New macOS selection and Cmd-arrow defaults and GTK Ctrl-Shift-arrow bindings need user runtime review. The tracked config does not set deprecated copy-on-select or scrollback-limit keys. GTK now requires GTK 4.18, libadwaita 1.7 and working EGL; fractional scaling and memory behavior improve. Linux upgrade, shader/rendering checks, SSH checks and macOS validation remain outstanding. November 19: Installed 1.4.0; upgrade is complete and ghostty +validate-config passes. No newer stable release is listed. Shader/SSH interaction and macOS behavior remain untested.",
+      "notes": "Reviewed 1.3.1 to 1.4.0. Installed 1.3.1 remains behind; recommend upgrading for terminal-output and paste security fixes. Existing ssh-env and ssh-terminfo settings now use ghostty +ssh and preserve SSH SetEnv. No required tracked configuration change identified. New GTK Ctrl-Shift-arrow bindings need user runtime review. The tracked config does not set deprecated copy-on-select or scrollback-limit keys. GTK now requires GTK 4.18, libadwaita 1.7 and working EGL; fractional scaling and memory behavior improve. Linux upgrade, shader/rendering checks and SSH checks remain outstanding. November 19: Installed 1.4.0; upgrade is complete and ghostty +validate-config passes. No newer stable release is listed. Shader/SSH interaction remains untested.",
       "checkedOn": "2026-11-26"
     },
     "zellij": {

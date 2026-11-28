@@ -1,11 +1,9 @@
 {
   "current": {
-    "starship-aarch64-apple-darwin": "starship-aarch64-apple-darwin-v1.27.0",
     "starship-aarch64-unknown-linux-musl": "starship-aarch64-unknown-linux-musl-v1.27.0",
     "starship-arm-unknown-linux-musleabihf": "starship-arm-unknown-linux-musleabihf-v1.27.0",
     "starship-i686-unknown-linux-musl": "starship-i686-unknown-linux-musl-v1.27.0",
     "starship-riscv64gc-unknown-linux-musl": "starship-riscv64gc-unknown-linux-musl-v1.27.0",
-    "starship-x86_64-apple-darwin": "starship-x86_64-apple-darwin-v1.27.0",
     "starship-x86_64-unknown-freebsd": "starship-x86_64-unknown-freebsd-v1.27.0",
     "starship-x86_64-unknown-linux-gnu": "starship-x86_64-unknown-linux-gnu-v1.27.0",
     "starship-x86_64-unknown-linux-musl": "starship-x86_64-unknown-linux-musl-v1.27.0",
@@ -15,11 +13,6 @@
     "broodwar-cursors": "broodwar-cursors-multisize-3f39bcef0d51023674bd34ce49010949ce95a5ee22fbb0b7c093844d9029d6a5"
   },
   "files": {
-    "starship-aarch64-apple-darwin-v1.27.0": {
-      "path": "assets/starship/v1.27.0/starship-aarch64-apple-darwin.tar.gz",
-      "source": "https://github.com/starship/starship/releases/download/v1.27.0/starship-aarch64-apple-darwin.tar.gz",
-      "sha256": "5362da8cb2928f98f3ce0ffda697cf0f8de70081db000dae316d6d3a404f6cf0"
-    },
     "starship-aarch64-unknown-linux-musl-v1.27.0": {
       "path": "assets/starship/v1.27.0/starship-aarch64-unknown-linux-musl.tar.gz",
       "source": "https://github.com/starship/starship/releases/download/v1.27.0/starship-aarch64-unknown-linux-musl.tar.gz",
@@ -39,11 +32,6 @@
       "path": "assets/starship/v1.27.0/starship-riscv64gc-unknown-linux-musl.tar.gz",
       "source": "https://github.com/starship/starship/releases/download/v1.27.0/starship-riscv64gc-unknown-linux-musl.tar.gz",
       "sha256": "4cbf07f29f7610f4d031263bca5f5552b8bcbcf69c43e2ad225960b8082a0adb"
-    },
-    "starship-x86_64-apple-darwin-v1.27.0": {
-      "path": "assets/starship/v1.27.0/starship-x86_64-apple-darwin.tar.gz",
-      "source": "https://github.com/starship/starship/releases/download/v1.27.0/starship-x86_64-apple-darwin.tar.gz",
-      "sha256": "344e4d38787e0aa86dd522ae5462e6fb6da1227691f81a79ffed480a4563ccb3"
     },
     "starship-x86_64-unknown-freebsd-v1.27.0": {
       "path": "assets/starship/v1.27.0/starship-x86_64-unknown-freebsd.tar.gz",

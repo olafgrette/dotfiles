@@ -5,9 +5,10 @@ README covers what this repository is; this file covers what to type.
 
 ## Layers
 
-- `install.sh` — the portable `$HOME` layer. Runs on every host: macOS, work,
-  remote, unknown. `--background` skips Dux setup, Starship installation, shader downloads,
-  and Linux user lingering. Python 3 is required for the shared installation lock.
+- `install.sh` — the portable `$HOME` layer. Runs on personal, work, and remote
+  hosts, including unknown hosts. `--background` skips Dux setup, Starship
+  installation, shader downloads, and Linux user lingering. Python 3 is required
+  for the shared installation lock.
 - `aconf.sh` — the Arch system layer: explicit packages, reviewed `/etc`, unit
   enablement. Refuses any host not listed in `personal-hosts`, and any host
   that is not Arch.
@@ -19,8 +20,7 @@ because they are not part of the `$HOME` mirror and were never linked into it.
 
 ## Fresh personal Arch host
 
-Declared hosts are in `personal-hosts` — currently `lightshow`, `olafmbp`,
-`olafmbp-linux`, `olafx1c`.
+The installer reads the eligible hostnames from `personal-hosts`.
 
 1. **Set the hostname first.** `sudo hostnamectl set-hostname <short>`.
    `init.sh` refuses to run as root, before the hostname is set, or on a host
@@ -97,13 +97,13 @@ intent alone and prints a warning — a new machine must be able to bootstrap
 before anyone has written its host file. Write the overlay afterward.
 
 Only hardware belongs there. `hosts/lightshow` is AMD microcode, the NVIDIA
-stack, Xorg helpers and virtualization; `hosts/olafx1c` is Intel microcode and
+stack, Xorg helpers and virtualization; `hosts/olaf-x1c` is Intel microcode and
 the userspace half of Intel Arc graphics. Everything else — locale, timezone,
 pacman, FUSE, greetd, the Timeshift scheduler, boot entries — is common.
 
 ## Other hosts
 
-Fedora, macOS, unknown:
+For Fedora and other hosts using the HOME layer:
 
 ```sh
 git clone https://github.com/olafgrette/dotfiles.git ~/dotfiles

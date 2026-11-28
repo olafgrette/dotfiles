@@ -62,7 +62,7 @@ Repository paths mostly mirror `$HOME`:
 .config/helix      -> ~/.config/helix
 ```
 
-It runs on macOS, personal Linux machines, work machines, remote hosts, and unknown hosts, degrading safely when optional software is absent.
+It runs on personal Linux machines, work machines, remote hosts, and unknown hosts, degrading safely when optional software is absent.
 
 This is the normal dotfile part.
 
@@ -421,7 +421,6 @@ Please stop trying to make this weird.
 
 Nominally:
 
-* macOS
 * Linux desktops
 * headless Linux machines
 

@@ -1,9 +1,5 @@
 function __secret_sync_mode --argument-names target
-    if test (uname) = Darwin
-        stat -f '%Lp' $target 2>/dev/null
-    else
-        stat -c '%a' $target 2>/dev/null
-    end
+    stat -c '%a' $target 2>/dev/null
 end
 
 function __secret_sync_install --argument-names source target mode

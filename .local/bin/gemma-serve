@@ -32,9 +32,7 @@ case "$MODE" in
         ;;
 esac
 
-llama_init_platform
-
-echo "Starting gemma-4-31B-it-qat in '$MODE' mode with ${CTX} context${OFFLOAD_NOTE}..."
+echo "Starting gemma-4-31B-it-qat in '$MODE' mode with ${CTX} context..."
 
 SERVER_BIN=$(llama_find_server)
 exec "$SERVER_BIN" \
@@ -52,6 +50,6 @@ exec "$SERVER_BIN" \
     --cache-type-v q4_0 \
     -cram 16384 \
     --no-mmap \
-    "${PLATFORM_ARGS[@]}" \
+    --no-mmproj-offload \
     "${EXTRA_ARGS[@]}" \
     "$@"

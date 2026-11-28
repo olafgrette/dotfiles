@@ -28,7 +28,7 @@ end
 if status is-interactive
     set -l _bg_cmd 'source $argv[1]; background-startup'
     set -l _bg_source $__fish_config_dir/functions/background-startup.fish
-    # setsid is absent on macOS; the child still inherits the final local env.
+    # Detach from the terminal when setsid is available on this host.
     if command -q setsid
         setsid fish --no-config -c $_bg_cmd $_bg_source </dev/null >/dev/null 2>&1 &
     else

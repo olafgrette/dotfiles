@@ -16,10 +16,9 @@ TOP_K=20
 MIN_P=0.00
 EXTRA_ARGS=()
 
-llama_init_platform
 llama_apply_mode_temps
 
-echo "Starting Qwen3.6-35B-A3B in '$MODE' mode with ${CTX} context${OFFLOAD_NOTE}..."
+echo "Starting Qwen3.6-35B-A3B in '$MODE' mode with ${CTX} context..."
 
 SERVER_BIN=$(llama_find_server)
 exec "$SERVER_BIN" \
@@ -39,6 +38,6 @@ exec "$SERVER_BIN" \
     --fit off \
     -cram 16384 \
     --no-mmap \
-    "${PLATFORM_ARGS[@]}" \
+    --no-mmproj-offload \
     "${EXTRA_ARGS[@]}" \
     "$@"

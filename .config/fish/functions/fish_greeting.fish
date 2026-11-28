@@ -38,7 +38,6 @@ function fish_greeting --description "Random ocean-themed greeting"
         "0 0 * * *  release the kraken." \
         "/dev/null is where dreams go to swim." \
         #   "tail -f /var/log/ocean.log" \
-        #   "brew install ambition — already up to date." \
         #   retired in ecc5835 — initial batch (9d8dddb / c1ec3e9)
         #   "Oh shell, you're back." \
         #   "You've got bigger fish to fry." \

@@ -24,7 +24,6 @@ style = "fg:#a3aed2 bg:#394260"
 format = "[ $symbol ]($style)"
 
 [os.symbols]
-Macos = ""
 Arch = ""
 Fedora = ""
 

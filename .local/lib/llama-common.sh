@@ -1,17 +1,9 @@
 #!/bin/bash
 # llama-common.sh — shared helpers for gemma-serve / qwen-* serve scripts.
 # Source via: source "$HOME/.local/lib/llama-common.sh"
-#
-# Why: three serve scripts shared ~80% logic (mode parsing, cache, server
-# lookup, platform offload). This file centralizes it and fixes two bugs:
-# - unsafe SERVER_BIN=$(... || echo llama-server) fallback (gemma/precise)
-# - OFFLOAD_NOTE unbound on Darwin under set -u (precise)
 
 # Cache location, overridable via env
 export LLAMA_CACHE="${LLAMA_CACHE:-$HOME/.model-cache}"
-
-# Always initialize to avoid unbound variable under set -u
-OFFLOAD_NOTE=""
 
 # Parse first arg as MODE if it is coding|general|no-think.
 # Sets global MODE, and returns 0 if first arg was a mode (caller should shift),
@@ -51,16 +43,6 @@ llama_find_server() {
         exit 1
     fi
     printf '%s' "$bin"
-}
-
-# Common platform args: --no-mmproj-offload on Linux (VRAM scarce), not on
-# Darwin (unified Metal, no separate VRAM). Caller may append more.
-llama_init_platform() {
-    PLATFORM_ARGS=()
-    OFFLOAD_NOTE=""
-    if [ "$(uname)" != "Darwin" ]; then
-        PLATFORM_ARGS+=(--no-mmproj-offload)
-    fi
 }
 
 # Mode -> TEMP/TOP_P override helper

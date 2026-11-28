@@ -25,11 +25,6 @@ MODEL_FILE="muse-glimmer-30B-kquant-dynamic.gguf"
 DEFAULT_CTX=131072
 CTX="${CTX:-$DEFAULT_CTX}"
 
-PLATFORM_ARGS=()
-if [ "$(uname)" != "Darwin" ]; then
-    PLATFORM_ARGS+=(--no-mmproj-offload)
-fi
-
 echo "Starting Muse Glimmer 30B with '$REASONING_STRENGTH' reasoning and ${CTX} context..."
 
 SERVER_BIN=$(command -v llama-server-cuda || command -v llama-server)
@@ -56,5 +51,5 @@ exec "$SERVER_BIN" \
     --fit off \
     -cram 16384 \
     --load-mode none \
-    "${PLATFORM_ARGS[@]}" \
+    --no-mmproj-offload \
     "$@"

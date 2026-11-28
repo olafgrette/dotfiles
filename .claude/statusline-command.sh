@@ -18,7 +18,6 @@ RESET='\e[0m'
 # --- OS icon ---
 os_icon=""
 case "$(uname -s)" in
-  Darwin) os_icon="";;
   Linux)
     if [ -f /etc/os-release ] && grep -qi "arch" /etc/os-release 2>/dev/null; then
       os_icon=""
@@ -36,8 +35,7 @@ host="${host%%.*}"
 # Use cwd from JSON (.cwd preferred, fallback to .workspace.current_dir), falling
 # back to $PWD only if JSON doesn't provide it. Avoids showing statusline runner's
 # $PWD which may differ from Claude's actual cwd.
-# @sh emits shell-quoted assignments, so eval is safe and preserves empty fields
-# and spaces (TSV + read approach collapses empty fields in bash 3.2).
+# @sh quotes shell assignments, preserving empty fields and spaces.
 if command -v jq >/dev/null 2>&1; then
   eval "$(echo "$input" | jq -r '
     @sh "

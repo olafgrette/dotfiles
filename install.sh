@@ -13,7 +13,7 @@ if [ "${DOTFILES_INSTALL_LOCKED-}" != "$DOTFILES" ]; then
 fi
 
 is_gui() {
-  [[ -n "$DISPLAY" || -n "$WAYLAND_DISPLAY" || "$(uname -s)" == "Darwin" ]]
+  [[ -n "$DISPLAY" || -n "$WAYLAND_DISPLAY" ]]
 }
 
 symlink() {
@@ -40,8 +40,7 @@ symlink_file() {
     echo "Linked $dst"
 }
 
-# Strip domain/FQDN — personal-hosts contains short names (olafmbp, lightshow),
-# but uname -n can return olafmbp.local / FQDN on macOS/DHCP.
+# Match personal-hosts even when DHCP supplies a fully qualified hostname.
 short_host() {
     local host
     host="$(hostname -s 2>/dev/null || uname -n)"

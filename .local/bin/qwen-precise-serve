@@ -16,17 +16,9 @@ TOP_K=20
 MIN_P=0.00
 EXTRA_ARGS=()
 
-# CPU MoE offload only helps on discrete GPU (frees VRAM); on unified Metal
-# it forces expert matmuls onto slower CPU. Keep offload note initialized via lib.
-llama_init_platform
-if [ "$(uname)" != "Darwin" ]; then
-    PLATFORM_ARGS+=(--n-cpu-moe 8)
-    OFFLOAD_NOTE=" (CPU MoE offload enabled)"
-fi
-
 llama_apply_mode_temps
 
-echo "Starting Qwen3.6-35B-A3B in '$MODE' mode with ${CTX} context${OFFLOAD_NOTE}..."
+echo "Starting Qwen3.6-35B-A3B in '$MODE' mode with ${CTX} context (CPU MoE offload enabled)..."
 
 SERVER_BIN=$(llama_find_server)
 exec "$SERVER_BIN" \
@@ -46,6 +38,7 @@ exec "$SERVER_BIN" \
     --cache-type-v q8_0 \
     -cram 16384 \
     --no-mmap \
-    "${PLATFORM_ARGS[@]}" \
+    --no-mmproj-offload \
+    --n-cpu-moe 8 \
     "${EXTRA_ARGS[@]}" \
     "$@"

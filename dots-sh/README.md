@@ -13,16 +13,16 @@ preserve the previous file if a download fails. Existing Starship installations
 are left alone; missing Starship installs use the approved platform archive and
 write to `~/.local/bin/starship` without sudo.
 
-The mirror covers Starship's Unix release archives, zellij-choose-tree, the
+The mirror covers selected Starship release archives, zellij-choose-tree, the
 Ghostty shader, the OpenAI Arch bootstrap script, and CORVIAN's Brood War
 cursor pack for Linux (version 1.0, with locally built larger sizes). License notices accompany
 the open-source assets. The OpenAI script still uses the vendor's signed package
 repository. Git clones, Dux plugin Git repositories, OS packages, and GitHub
 itself remain external dependencies. Foreground Linux GUI installs place the
-cursor pack at `${XDG_DATA_HOME:-$HOME/.local/share}/icons/broodwar` without selecting
-it. Background, headless, and macOS installs skip it. A hash receipt avoids
-repeated downloads. Replacements preserve the previous theme as `broodwar.bak`;
-an existing backup stops replacement until resolved. Its original archive is
+cursor pack at `${XDG_DATA_HOME:-$HOME/.local/share}/icons/broodwar` without
+selecting it. Background and headless installs skip the cursor pack. A hash
+receipt avoids repeated downloads. Replacements preserve the previous theme as
+`broodwar.bak`. An existing backup stops replacement until resolved. Its original archive is
 preserved intact in the mirror. KDE Store tags it `mit-license`, but the archive
 contains no standalone license notice.
 
@@ -81,17 +81,22 @@ fresh clones. The initial migration uses the unchanged, already published script
    temporary directory. Compare an upstream checksum when supplied; otherwise
    record that the hash pins the retrieved bytes, not an independent signature.
 2. Add a new entry to `files` with a new version or full content-hash path.
-   Preserve old entries and paths so older dotfiles checkouts still work. Include
-   the applicable license notice. Change the corresponding `current` selection.
+   Preserve old entries and paths for supported targets so older checkouts can
+   still fetch them. Include the applicable license notice. Change the
+   corresponding `current` selection.
 3. Stage and check. Inspect the manifest diff and the payloads before deployment.
    Staging refuses unexpected files or symlinks in `public/`.
+   When retiring a target, move its obsolete staged archives outside `public/`.
+   The next deployment retires their URLs.
 4. Deploy and verify before publishing the client manifest change to Git. Do not
    push clients that refer to files which have not passed live verification.
 
-Retained entries allow any checkout to rebuild the complete deployment from the
-mirror. Keep a backup of `public/` if recovery must survive both the mirror and
-upstream disappearing. A stale checkout must not deploy: it would omit newer
-retained versions. First update to current main and review its manifest.
+A checkout can rebuild from the mirror while it still serves every path in that
+checkout's manifest. To rebuild an older checkout after a target is retired,
+restore its archived files into `public/` or fetch them with `stage --upstream`
+while the upstream sources remain available. Keep a backup of `public/` for
+offline recovery. Deploy from current main so the upload includes all retained
+versions.
 
 Upload authorization is the machine-local Wrangler login. No credential is put
 in Git or required on downloading machines. This workflow has no custom signing

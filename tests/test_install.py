@@ -180,8 +180,8 @@ esac''')
         self.assertTrue((self.root / "data/icons/broodwar/index.theme").is_file())
         self.assertFalse((self.home / ".local/share/icons/broodwar").exists())
 
-    def test_cursor_install_skips_headless_and_macos(self):
-        for system, display in (("Linux", ""), ("Darwin", ":fixture")):
+    def test_cursor_install_skips_headless_or_non_linux(self):
+        for system, display in (("Linux", ""), ("FreeBSD", ":fixture")):
             with self.subTest(system=system):
                 self.stub("uname", f'case "$1" in -n) echo unknown-test-host ;; *) echo {system} ;; esac')
                 self.env["DISPLAY"] = display
