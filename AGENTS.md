@@ -35,7 +35,7 @@ dotfile manager.
   directives, applies portable Dux Shell settings, installs missing
   Starship, fetches the Ghostty shader and zellij plugins, installs the Brood War
   cursor theme on Linux GUI hosts without selecting it, and enables Linux linger.
-  `install.sh --background` skips network setup and linger changes.
+  `install.sh --background` skips Dux integration, network setup, and linger changes.
 - For a requested live install on an existing setup, resolve an installer-managed
   HOME symlink to find the checkout in use. Verify its HEAD and tracked
   installation inputs match the intended commit, then run `install.sh` there.
@@ -92,9 +92,9 @@ Every interactive shell launches `background-startup` asynchronously after local
 configuration has loaded. Its Python supervisor, `dotfiles-update`, shares a
 nonblocking lock with foreground installs.
 At most once per five minutes it pulls clean `main` tracking `origin/main`, then
-applies only changed HOME inputs with `install.sh --background`. Failed applies
+invokes `install.sh --background` when its HOME inputs change. Failed applies
 retain their receipt for retry.
-The entire background run, including optional local tooling, has a 120-second
+The entire background run has a 120-second
 limit. State and the last failure log live in `$XDG_STATE_HOME/dotfiles` (default
 `~/.local/state/dotfiles`). Keep this path quiet and free of prompts.
 
@@ -152,8 +152,7 @@ machine fields. `.config/dms/settings.patch.json` holds captured portable intent
   from the previous shared drop-in. Unmanaged base settings and other drop-ins
   remain intact. New GUI settings in the base are candidates for explicit capture.
 - Dux writes GUI edits to the last file that owns a setting. Capture those edits
-  before applying repository changes, including background convergence, or the
-  managed drop-ins will be replaced by repository intent.
+  before a foreground install or an explicit apply replaces the managed drop-ins.
 - `dms-settings capture` reads the effective native settings and offers to commit
   each changed patch. Keys owned by local overrides or other drop-ins stay out
   of shared capture; existing shared values hidden by them are retained.
@@ -167,8 +166,7 @@ machine fields. `.config/dms/settings.patch.json` holds captured portable intent
   replaces the whole array and must include its own display selections.
 - Creating `config.d` requires one DMS restart for discovery. Apply does not
   restart the shell. For the first migration, run `dms-settings apply` followed
-  by `dms restart` in the foreground. Background installation uses `--no-migrate`
-  and records a retryable failure until that migration is done. Later edits
+  by `dms restart` in the foreground. Later edits
   reload through Dux's watchers.
 - `clsettings.patch.json` and `plugin_settings.patch.json` remain separate:
   native shell drop-ins do not cover them. Apply replaces their portable settings
@@ -187,8 +185,7 @@ machine fields. `.config/dms/settings.patch.json` holds captured portable intent
 - `plugins.lock.local.json` beside `--local-patch` replaces whole shared entries
   by plugin ID on apply. Those IDs are excluded from capture, preserving their
   existing shared entries. Keep private plugin settings in the local overlay too.
-- `--settings-only` skips plugin capture and restore. Background installation uses
-  it to stay network-free. Lockfiles exclude system plugins and directories
+- `--settings-only` skips plugin capture and restore. Lockfiles exclude system plugins and directories
   without Git provenance. DMS owns its live lockfile; never symlink it into Git.
 - Dux migrates live `DankMaterialShell` directories to `dms`, leaving compatibility
   symlinks. The helper moves ignored checkout overrides from the old path before
@@ -200,8 +197,7 @@ only user keybind overrides and is linked directly into Git. Control Center
 edits intentionally dirty the repository. Keep it to `hl.bind`/`hl.unbind`
 statements; put logic in a tracked module such as `.config/hypr/monitor-dir.lua`.
 
-Settings capture is explicit. Background startup applies repository changes but
-never writes shared preferences back to the repository.
+Settings capture is explicit. Dux installation and settings apply are foreground operations.
 
 ## Agent skills
 

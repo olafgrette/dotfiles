@@ -17,12 +17,8 @@ ROOT = Path(__file__).resolve().parents[2]
 COOLDOWN = 300
 TIMEOUT = 120
 INPUTS = ("install.sh", ".config", ".local", ".claude", "skills",
-          "UNIVERSAL_AGENT_DIRECTIVES.md", "personal-hosts")
-LOCAL_INPUTS = ("UNIVERSAL_AGENT_DIRECTIVES.local.md", *(
-    f".config/{directory}/{name}.local.json"
-    for directory in ("dms", "DankMaterialShell")
-    for name in ("settings", "clsettings", "plugin_settings")
-))
+          "UNIVERSAL_AGENT_DIRECTIVES.md", "personal-hosts",
+          ":(exclude).config/dms", ":(exclude).config/hypr")
 
 
 class Runner:
@@ -63,16 +59,12 @@ class Runner:
 def fingerprint(runner):
     digest = hashlib.sha256()
     names = runner.git("ls-files", "-z", "--", *INPUTS).split("\0")
-    for name in sorted(set(filter(None, names)) | set(LOCAL_INPUTS)):
+    for name in sorted(set(filter(None, names)) | {"UNIVERSAL_AGENT_DIRECTIVES.local.md"}):
         path = ROOT / name
         digest.update(os.fsencode(name) + b"\0")
         digest.update(path.read_bytes() if path.is_file() else b"<absent>")
         digest.update(b"\0")
-    graphical = bool(os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY")
-                     or sys.platform == "darwin")
-    config = Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config"))
-    dms_ready = (config / "dms/.firstlaunch").is_file()
-    digest.update(f"{socket.gethostname()}:{graphical}:{dms_ready}".encode())
+    digest.update(socket.gethostname().encode())
     return digest.hexdigest()
 
 
@@ -106,15 +98,12 @@ def update(runner, applied):
     if applied.read_text() != desired:
         install(runner, background=True)
         applied.write_text(desired)
-    brunnr = Path.home() / ".local/bin/brunnr"
-    if os.access(brunnr, os.X_OK):
-        runner.run([str(brunnr), "update"])
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--install", action="store_true", help="run the foreground installer under the same lock")
-    parser.add_argument("--background", action="store_true", help="skip network and system setup during installation")
+    parser.add_argument("--background", action="store_true", help="skip desktop configuration, downloads and system setup")
     args = parser.parse_args()
     if args.background and not args.install:
         parser.error("--background requires --install")

@@ -76,7 +76,6 @@ check node node
 check npm npm
 
 group "Agents / AI"
-check brunnr brunnr
 check claude claude
 check agy agy
 check qmd qmd

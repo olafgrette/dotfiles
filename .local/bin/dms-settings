@@ -394,9 +394,9 @@ def parser() -> argparse.ArgumentParser:
     result.add_argument("--patch", type=Path, default=repo / ".config/dms/settings.patch.json")
     result.add_argument("--local-patch", type=Path, default=repo / ".config/dms/settings.local.json")
     result.add_argument("--settings-only", action="store_true",
-                        help="skip plugin lock capture/restore (used by background installation)")
+                        help="skip plugin lock capture/restore")
     result.add_argument("--no-migrate", action="store_true",
-                        help="refuse initial native drop-in migration (background installation)")
+                        help="refuse initial native drop-in migration")
     result.add_argument("command", choices=("apply", "capture", "diff"))
     return result
 

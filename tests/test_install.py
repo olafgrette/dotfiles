@@ -207,29 +207,43 @@ esac''')
         (config / ".firstlaunch").touch()
         shared = self.repo / ".config/dms/plugins.lock.json"
         shared.write_text('{"lockfileVersion": 1, "plugins": {}}\n')
+        binds = self.home / ".config/hypr/dms/binds-user.lua"
+        binds.parent.mkdir(parents=True)
+        binds.write_text("-- initial binds\n")
         self.stub("dms", 'echo "dms $*" >> "$SETUP_LOG"')
         self.install()
+        self.assertEqual(binds.resolve(), self.repo / ".config/hypr/dms/binds-user.lua")
+        service = self.home / ".config/systemd/user/graphical-session.target.wants/dms.service"
+        self.assertEqual(service.readlink(), Path("/usr/lib/systemd/user/dms.service"))
         log = (self.root / "setup.log").read_text()
         self.assertIn("dms plugins restore ", log)
         self.assertNotIn("--prune", log)
         (self.root / "setup.log").unlink()
+        dropin = config / "config.d/10-dotfiles.json"
+        edited = '{"localGuiEdit": true}\n'
+        dropin.write_text(edited)
         self.install("--background")
         self.assertFalse((self.root / "setup.log").exists())
-        self.assertTrue((config / "config.d/10-dotfiles.json").is_file())
+        self.assertEqual(dropin.read_text(), edited)
         self.assertFalse((self.home / ".config/DankMaterialShell").exists())
 
-    def test_background_refuses_first_native_migration_without_changing_settings(self):
+    def test_background_leaves_unmigrated_desktop_untouched(self):
         config = self.home / ".config/dms"
         config.mkdir(parents=True)
         (config / ".firstlaunch").touch()
         settings = '{"existingPreference": true}\n'
         (config / "settings.json").write_text(settings)
-        result = subprocess.run(["bash", str(self.repo / "install.sh"), "--background"],
-                                env=self.env, text=True, capture_output=True, timeout=15)
-        self.assertNotEqual(result.returncode, 0)
-        self.assertIn("foreground migration", result.stderr)
+        binds = self.home / ".config/hypr/dms/binds-user.lua"
+        binds.parent.mkdir(parents=True)
+        binds.write_text("-- local binds\n")
+        self.install("--background")
         self.assertEqual((config / "settings.json").read_text(), settings)
         self.assertFalse((config / "config.d").exists())
+        self.assertFalse((self.home / ".config/systemd").exists())
+        self.assertFalse(binds.is_symlink())
+        self.assertEqual(binds.read_text(), "-- local binds\n")
+        self.assertFalse(binds.with_suffix(".lua.bak").exists())
+        self.assertFalse((binds.parents[1] / "monitor-dir.lua").is_symlink())
 
     def test_existing_library_directory_and_packages_remain_in_place(self):
         library = self.home / ".local/lib"

@@ -20,6 +20,13 @@ SPEC.loader.exec_module(MODULE)
 
 
 class DmsSettingsTest(unittest.TestCase):
+    def test_explicit_no_migrate_requires_existing_dropin(self):
+        with tempfile.TemporaryDirectory() as directory:
+            args = self.plugin_args(Path(directory))
+            with self.assertRaisesRegex(ValueError, "foreground migration"):
+                MODULE.apply(args, allow_migration=False)
+            self.assertFalse((args.live.parent / "config.d").exists())
+
     def test_diff_previews_capture_without_writes_or_plugins(self):
         with tempfile.TemporaryDirectory() as directory:
             args = self.plugin_args(Path(directory))

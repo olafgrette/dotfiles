@@ -147,7 +147,7 @@ This will do normal dotfile things such as:
 
 It also installs missing Starship, enables systemd user lingering, and downloads
 the Ghostty shader. Automatic convergence uses `./install.sh --background` to
-skip those network and system setup steps. Installation requires Python 3.
+skip desktop configuration, downloads, and system setup. Installation requires Python 3.
 
 You know.
 
@@ -241,7 +241,8 @@ Everyone knows this.
 
 Every interactive shell periodically checks this repository, subject to a cooldown, and asynchronously converges the portable user layer toward the current desired state.
 
-It also synchronizes agent skills each time, because apparently once was not enough.
+It synchronizes agent skills when the portable installation inputs change.
+Dux settings are applied by foreground installs or explicitly with `dms-settings apply`.
 
 This means I can push configuration, open a shell on another machine, and eventually have that machine acquire the new desired state.
 

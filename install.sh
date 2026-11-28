@@ -143,10 +143,10 @@ symlink_file .local/bin/private-sync
 symlink_file .local/bin/dotfiles-update
 symlink_file .claude/statusline-command.sh
 
-# Dux Shell 2.0 loads native drop-ins. Publish writable shared and local copies
-# while keeping GUI edits and machine-specific settings out of Git.
-if [ "$(uname -s)" = "Linux" ] && is_gui && [ -f "${XDG_CONFIG_HOME:-$HOME/.config}/dms/.firstlaunch" ]; then
-    # dux-shell owns the unit. DMS setup enables it, and convergence restores
+# Dux writes GUI edits into its managed drop-ins. Only a foreground install
+# may replace them or configure the desktop integration.
+if [ "$BACKGROUND" = 0 ] && [ "$(uname -s)" = "Linux" ] && is_gui && [ -f "${XDG_CONFIG_HOME:-$HOME/.config}/dms/.firstlaunch" ]; then
+    # dux-shell owns the unit. DMS setup enables it, and a foreground install restores
     # that package-owned service link if local state removes it later.
     mkdir -p "$HOME/.config/systemd/user/graphical-session.target.wants"
     ln -sfn /usr/lib/systemd/user/dms.service \
@@ -161,11 +161,7 @@ if [ "$(uname -s)" = "Linux" ] && is_gui && [ -f "${XDG_CONFIG_HOME:-$HOME/.conf
         # the rest of ~/.config/hypr is DMS-generated state, not configuration.
         symlink_file .config/hypr/monitor-dir.lua
     fi
-    dms_args=()
-    if [ "$BACKGROUND" = 1 ]; then
-        dms_args+=(--settings-only --no-migrate)
-    fi
-    "$DOTFILES/.local/bin/dms-settings" apply "${dms_args[@]}"
+    "$DOTFILES/.local/bin/dms-settings" apply
 fi
 
 # Add statusline config to ~/.claude/settings.json if not already present

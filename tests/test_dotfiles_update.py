@@ -75,20 +75,24 @@ class UpdateTest(unittest.TestCase):
         self.assertFalse(self.marker.exists())
         self.assertEqual((self.repo / "README.md").read_text(), "new documentation\n")
 
-    def test_dux_readiness_and_local_overrides_trigger_convergence(self):
+    def test_dux_changes_do_not_trigger_background_installation(self):
         config = self.home / "xdg-config"
         with patch.dict(os.environ, {"XDG_CONFIG_HOME": str(config)}):
-            runner = update.Runner()
-            initial = update.fingerprint(runner)
+            self.change(".gitignore", ".config/dms/*.local.json\n")
+            self.assertEqual(self.run_update(), 0)
             marker = config / "dms/.firstlaunch"
             marker.parent.mkdir(parents=True)
             marker.touch()
-            ready = update.fingerprint(runner)
-            self.assertNotEqual(ready, initial)
+            (self.seed / ".config/dms").mkdir()
+            self.change(".config/dms/settings.patch.json", '{"preference": false}')
+            self.assertEqual(self.run_update(), 0)
+            (self.seed / ".config/hypr").mkdir()
+            self.change(".config/hypr/monitor-dir.lua", "-- desktop helper\n")
+            self.assertEqual(self.run_update(), 0)
             local = self.repo / ".config/dms/settings.local.json"
-            local.parent.mkdir(parents=True)
             local.write_text('{"preference": true}')
-            self.assertNotEqual(update.fingerprint(runner), ready)
+            self.assertEqual(self.run_update(), 0)
+            self.assertFalse(self.marker.exists())
 
     def test_changed_inputs_apply_once_and_local_overlay_changes_apply(self):
         self.assertEqual(self.run_update(), 0)
