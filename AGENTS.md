@@ -110,6 +110,10 @@ Currently implemented:
 - Fish: `local.fish`, sourced last by `config.fish`
 - tmux: `tmux.local.conf`
 - Ghostty: `ghostty.local.conf` via optional `config-file`
+- Git: on personal hosts, the XDG Git config loads the public author defaults
+  and then `~/.gitconfig.local` before existing settings. All enrolled XDG paths
+  use one include under `~/.local/state/dotfiles`. Reinstalling off the allowlist
+  disables it for every path. Use `git config user.email` to see the effective value.
 - Dux Shell: `settings.local.json`, merged after the tracked patch
 - Agent directives: `UNIVERSAL_AGENT_DIRECTIVES.local.md`, appended during rendering
 - `aconf.sh`: `aconf.local.sh`, sourced before dispatch
@@ -223,8 +227,8 @@ from `install.sh`, including when background convergence detects changed skills.
   entry point.
 - `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest tests/test_dotfiles_update.py`:
   update gating, locking, retry, and timeout behavior with local Git repositories.
-- `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest tests/test_install.py`: installer
-  behavior in temporary repository/HOME copies with network and system setup stubbed.
+- `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest tests/test_install.py tests/test_personal_git.py`:
+  isolated installer behavior, Git author precedence, and allowlist withdrawal.
 - `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest tests/test_zmux.py`: session startup
   fallback and failed-session reset with process stubs. Set `ZMUX_INTEGRATION=1`
   to also exercise real Zellij resurrection and reset in an isolated HOME.

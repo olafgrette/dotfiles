@@ -143,6 +143,14 @@ symlink_file .local/bin/private-sync
 symlink_file .local/bin/dotfiles-update
 symlink_file .claude/statusline-command.sh
 
+# Git reads the XDG global config before ~/.gitconfig. Every enrolled XDG path
+# includes the same HOME-wide defaults, so withdrawal disables them together.
+GIT_SCOPE=work
+if is_personal; then
+    GIT_SCOPE=personal
+fi
+python3 "$DOTFILES/.config/git/install.py" "$GIT_SCOPE"
+
 # Dux writes GUI edits into its managed drop-ins. Only a foreground install
 # may replace them or configure the desktop integration.
 if [ "$BACKGROUND" = 0 ] && [ "$(uname -s)" = "Linux" ] && is_gui && [ -f "${XDG_CONFIG_HOME:-$HOME/.config}/dms/.firstlaunch" ]; then
