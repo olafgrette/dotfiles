@@ -276,6 +276,7 @@
   "monoFontFamily": "RecMonoCasual Nerd Font Mono",
   "muxType": "zellij",
   "networkPreference": "wifi",
+  "notificationAnimationDuration": 100,
   "reduceMotion": true,
   "sectionDividerOpacity": 0.05,
   "spotlightSectionViewModes": {
