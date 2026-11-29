@@ -19,6 +19,10 @@
         {
           "enabled": true,
           "id": "dankKDEConnect"
+        },
+        {
+          "enabled": true,
+          "id": "privacyIndicator"
         }
       ],
       "enabled": true,
@@ -47,6 +51,77 @@
         "focusedWindow"
       ],
       "name": "Main Bar",
+      "noBackground": false,
+      "openOnOverview": false,
+      "popupGapsAuto": true,
+      "popupGapsManual": 4,
+      "position": 0,
+      "rightWidgets": [
+        "systemTray",
+        "clipboard",
+        {
+          "enabled": true,
+          "id": "screenRecorderYS"
+        },
+        "cpuUsage",
+        "memUsage",
+        "notificationButton",
+        "battery",
+        "controlCenterButton"
+      ],
+      "spacing": 0,
+      "squareCorners": false,
+      "transparency": 1,
+      "visible": true,
+      "widgetFollowInterfaceStyle": true,
+      "widgetPadding": 5,
+      "widgetTransparency": 1
+    },
+    {
+      "attachToScreenEdge": true,
+      "autoHide": false,
+      "autoHideDelay": 250,
+      "borderColor": "surfaceText",
+      "borderEnabled": false,
+      "borderOpacity": 1,
+      "borderThickness": 1,
+      "bottomGap": 0,
+      "centerWidgets": [
+        "music",
+        "clock",
+        "weather",
+        {
+          "enabled": true,
+          "id": "dankKDEConnect"
+        }
+      ],
+      "dot": true,
+      "enabled": false,
+      "followInterfaceStyle": false,
+      "fontScale": 1,
+      "gothCornerRadiusOverride": false,
+      "gothCornerRadiusValue": 12,
+      "gothCornersEnabled": false,
+      "id": "dot1795978313232",
+      "innerPadding": 4,
+      "island": false,
+      "leftWidgets": [
+        {
+          "enabled": true,
+          "id": "launcherButton",
+          "launcherLogoMode": "os"
+        },
+        {
+          "enabled": true,
+          "id": "workspaceSwitcher",
+          "showWorkspaceApps": true,
+          "showWorkspaceIndex": true,
+          "showWorkspacePadding": true,
+          "workspaceFollowFocus": true
+        },
+        "focusedWindow"
+      ],
+      "name": "Dot",
       "noBackground": false,
       "openOnOverview": false,
       "popupGapsAuto": true,
