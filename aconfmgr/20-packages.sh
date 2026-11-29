@@ -108,6 +108,7 @@ AddPackage kdeconnect
 AddPackage kimageformats
 AddPackage nautilus
 AddPackage shotwell
+AddPackage --foreign fastmail
 
 # Dux Shell generates KDE color schemes for Qt applications.
 AddPackage --foreign qt6ct-kde
