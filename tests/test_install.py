@@ -107,6 +107,33 @@ esac''')
         self.assertTrue((local_skill / "SKILL.md").is_file())
         self.assertFalse((self.root / "setup.log").exists())
 
+    def test_personal_directives_load_orca_rules_from_session_environment(self):
+        helper = self.home / ".local/bin/agent-session-instructions"
+        directives = self.home / ".codex/AGENTS.md"
+        self.env["ORCA_AGENT_SESSION_ID"] = "installer-fixture"
+        self.install("--background")
+        self.assertFalse(helper.is_symlink())
+        self.assertNotIn(helper.name, directives.read_text())
+
+        (self.repo / "personal-hosts").write_text("unknown-test-host\n")
+        self.install("--background")
+        self.assertIn(f"~/.local/bin/{helper.name}", directives.read_text())
+        self.assertNotIn("## Development in Orca", directives.read_text())
+
+        env = {k: v for k, v in self.env.items() if not k.startswith("ORCA_")}
+        for markers, active in (({}, False), ({"ORCA_TERMINAL_HANDLE": ""}, False),
+                                ({"ORCA_TERMINAL_HANDLE": "private-fixture"}, True),
+                                ({"ORCA_AGENT_SESSION_ID": "private-fixture"}, True)):
+            with self.subTest(markers=markers):
+                result = subprocess.run([helper], env=env | markers, cwd=self.home,
+                                        capture_output=True, text=True, check=True)
+                self.assertEqual(result.stderr, "")
+                if active:
+                    self.assertIn("## Development in Orca", result.stdout)
+                    self.assertNotIn("private-fixture", result.stdout)
+                else:
+                    self.assertEqual(result.stdout, "")
+
     def test_directive_read_failures_preserve_all_installed_files(self):
         self.install("--background")
         targets = [self.home / name for name in (

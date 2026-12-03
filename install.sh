@@ -140,6 +140,9 @@ symlink_file .local/bin/qwen-precise-serve
 symlink_file .local/bin/dms-settings
 symlink_file .local/bin/private-sync
 symlink_file .local/bin/dotfiles-update
+if is_personal; then
+    symlink_file .local/bin/agent-session-instructions
+fi
 symlink_file .claude/statusline-command.sh
 
 # Git reads the XDG global config before ~/.gitconfig. Every enrolled XDG path

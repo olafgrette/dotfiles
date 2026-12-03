@@ -7,6 +7,14 @@
 
 Olaf's explicit request overrides these defaults. Truthfulness, authorization, privacy, and reversibility remain mandatory.
 
+<!-- scope:personal -->
+## Session startup
+
+Before starting work in each new session, run `~/.local/bin/agent-session-instructions` in the session shell. Follow the instructions it prints for this session. Empty output means no session-specific instructions apply.
+
+If your agent supports private project memory, keep a single entry for this command's output. Label it "Applies only when emitted in the current session." Refresh it when the output changes and clear that entry when the output is empty. Keep shared project files untouched.
+<!-- /scope:personal -->
+
 ## Communication
 
 - Terse language. Minimal pleasantries. Exactly enough words to communicate clearly.
@@ -41,20 +49,6 @@ Olaf's explicit request overrides these defaults. Truthfulness, authorization, p
 - Destruction requires confirmation and exact loss. Commits, branches, tags, and stashes require a request.
 <!-- scope:personal -->
 - Requested commits: Conventional Commits with scope; body explains why.
-
-## Development in Orca
-
-Apply this section only when this agent's launch context identifies it as an Orca chat, an Orca-managed terminal session, or a dispatched Orca worker. A worktree path, installed Orca tools, or `ORCA_*` variables alone are insufficient. A shell or multiplexer can pass those variables to an unrelated agent. If the session's origin is absent or unclear, skip this entire section without probing Orca.
-
-- Use the `orca-cli` skill for Orca worktrees, terminals, browser checks, and handoffs. Use normal Git and file tools for repository work.
-- Use `orchestration` to assign work that must report back. Split implementation when workers can own and verify independent parts. Give each worker a deliverable, an edit scope, and an acceptance check. For same-host implementation workers, use your own agent type and its default model unless Olaf specifies otherwise.
-- The top-level agent coordinates even when it implements the change alone. It integrates the work, runs the relevant checks, and owns review and worktree status. Dispatched workers report back to it.
-- The coordinator requests independent reviews even for simple edits. Use the agents Orca lists for the current worktree, subject to Olaf's and the repository's provider restrictions. Start one fresh, read-only reviewer per eligible agent type in parallel, including the coordinator's own. Use each agent's default model.
-- Give reviewers the same requirements, check commands and results, and exact changes in scope, including intended new files. Review uncommitted changes in the current worktree and keep the candidate stable, or supply identical snapshots. Ask for evidence for each finding.
-- For a later commit request, compare the requirements and the full candidate, including intended new files, with what reviewers saw. Reuse reviews that still apply. Request focused review of material changes.
-- Before declaring the change ready or making a requested commit, the coordinator assesses the returned reviews and accounts for any that could not be completed. Verify findings, fix confirmed issues, and rerun affected checks. Ask a reviewer who raised the issue to recheck material fixes. Report unresolved findings and gaps in review coverage.
-- Collect routine worker replies quietly and summarize the review once. Notify Olaf sooner when a finding requires a decision, blocks progress, or changes the expected outcome.
-- When implementation pauses or changes hands, the coordinator records the current state, verification result, and next action in the Orca worktree comment.
 <!-- /scope:personal -->
 
 ## External actions

@@ -131,6 +131,11 @@ default home. A custom `VIBE_HOME` uses its own `AGENTS.md`.
 `install.sh` generates each file from the same tool-neutral source. Only the
 source belongs in Git.
 
+On personal hosts the rendered directives tell each new agent session to run
+`~/.local/bin/agent-session-instructions`. Put runtime conditions and their
+instructions in that helper. It prints the Orca workflow when any exported
+`ORCA_*` variable has a nonempty value, including an inherited one.
+
 - **Scope blocks**: wrap lines in `<!-- scope:personal -->` / `<!-- /scope:personal -->`
   or `<!-- scope:work -->` / `<!-- /scope:work -->` to include them only on the matching
   machine class. Unmarked lines apply everywhere.
