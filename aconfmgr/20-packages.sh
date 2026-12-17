@@ -55,6 +55,7 @@ AddPackage remmina
 AddPackage samba
 AddPackage tailscale
 AddPackage ufw
+AddPackage inetutils
 AddPackage --foreign eternalterminal
 AddPackage --foreign onedrive-abraunegg
 
