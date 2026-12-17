@@ -96,10 +96,12 @@ A declared host with no file under `aconfmgr/hosts/` converges against common
 intent alone and prints a warning — a new machine must be able to bootstrap
 before anyone has written its host file. Write the overlay afterward.
 
-Only hardware belongs there. `hosts/lightshow` is AMD microcode, the NVIDIA
-stack, Xorg helpers and virtualization; `hosts/olaf-x1c` is Intel microcode and
-the userspace half of Intel Arc graphics. Everything else — locale, timezone,
-pacman, FUSE, greetd, the Timeshift scheduler, boot entries — is common.
+Only hardware belongs there. The exception is `hosts/hyprvm`, a disposable
+test VM, which also drops heavy apps it never runs. `hosts/lightshow` is AMD
+microcode, the NVIDIA stack, Xorg helpers and virtualization; `hosts/olaf-x1c`
+is Intel microcode and the userspace half of Intel Arc graphics. Everything
+else — locale, timezone, pacman, FUSE, greetd, the Timeshift scheduler, boot
+entries — is common.
 
 ## Other hosts
 
@@ -130,9 +132,12 @@ No system layer. `readiness.sh` reports what is missing without installing it.
 and it does not compare file modes. Those need checking separately:
 
 ```sh
-comm -3 <(pacman -Qeq | sort) <(grep -h '^AddPackage' aconfmgr/20-packages.sh \
-    aconfmgr/30-system.sh aconfmgr/hosts/$(uname -n) \
-    | sed 's/AddPackage --foreign //;s/AddPackage //' | sort)
+comm -3 <(pacman -Qeq | sort) <(awk '
+    { p = ($2 == "--foreign") ? $3 : $2 }
+    $1 == "AddPackage"    { declared[p] = 1 }
+    $1 == "RemovePackage" { delete declared[p] }
+    END { for (p in declared) print p }' aconfmgr/20-packages.sh \
+    aconfmgr/30-system.sh aconfmgr/hosts/$(uname -n) | sort)
 ```
 
 Empty output means declared intent and installed explicit packages agree.

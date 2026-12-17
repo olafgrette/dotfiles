@@ -1,0 +1,16 @@
+# hyprvm — QEMU/KVM test VM for Dux Shell plugin work. Sourced explicitly by 90-host.sh.
+
+# No hardware packages: virtio and std VGA drivers are in tree, and the
+# host drives the display and input over QMP rather than a guest agent.
+
+# Drop desktop apps, and the Qt runtimes Zoom loads, that a disposable test
+# guest never runs. qt5-webengine alone is an hours-long AUR source build that
+# can exhaust guest RAM.
+RemovePackage --foreign zoom
+RemovePackage --foreign qt5-remoteobjects
+RemovePackage --foreign qt5-webengine
+RemovePackage --foreign minecraft-launcher
+RemovePackage --foreign protonplus
+RemovePackage --foreign uhk-agent-appimage
+RemovePackage --foreign fastmail
+RemovePackage --foreign claude-desktop

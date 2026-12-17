@@ -68,8 +68,9 @@ point. Setup instructions live in `init.md`.
   VPN, tunnel, and network configuration stay out, along with their contents.
 - Common intent is `20-packages.sh` and `30-system.sh`. A `hosts/<short-name>`
   overlay carries only what would be wrong on another machine, which in practice
-  means CPU and GPU hardware. A declared host with no overlay warns and
-  converges against common intent alone.
+  means CPU and GPU hardware; the `hyprvm` test VM also removes heavy apps it
+  never runs. A declared host with no overlay warns and converges against
+  common intent alone.
 - Anything added to `install.sh` runs on work and remote machines too. Personal-
   only additions need an explicit `is_personal` gate; the failure is silent.
 - Nothing starts or restarts services. `apply` takes a Timeshift snapshot first
